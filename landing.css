@@ -148,8 +148,6 @@ video {display:block; width:100%}
 /* The install guide stays available even without JavaScript. */
 #warning a,.install-help a {color:var(--you); font-weight:600}
 .install {padding-block:clamp(32px,4vw,64px)}
-.install h2:focus {outline:none}
-.install>p {margin-top:14px}
 .steps {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4%; list-style:none; margin:32px 0; padding:0}
 .steps p+p {margin-top:12px}
 .steps strong,#verify strong {color:var(--ink); font-weight:560}
@@ -162,8 +160,8 @@ video {display:block; width:100%}
 .menubar div {width:218px; justify-content:space-between}
 .menubar i {height:15px; width:15px; border:2.5px solid white; border-radius:50%; outline:2px solid var(--you); outline-offset:6px}
 .menubar>.icon {transform:translateX(-85px)}
-.first-ask {background:#1a1b1f; border-left:3px solid var(--talkie); border-radius:0 10px 10px 0; padding:18px 22px}
-.first-ask h3 {margin:0 0 6px; font-size:18px; color:var(--talkie)}
+.first-ask {margin-top:18px; background:#1a1b1f; border-left:3px solid var(--talkie); border-radius:0 10px 10px 0; padding:18px 22px}
+.first-ask h4 {margin:0 0 6px; font-size:18px; color:var(--talkie)}
 .install-help {font-size:14px}
 #verify pre {white-space:pre-wrap; overflow-wrap:anywhere; background:#1a1b1f; padding:14px; border-radius:8px; margin-top:16px; font-size:14px}
 @media(max-width:910px) {
@@ -171,3 +169,22 @@ video {display:block; width:100%}
  .steps h3 {margin-top:12px}
 }
 @media(max-width:760px) {nav {display:none}}
+
+/* JavaScript brings the same instructions into a focused setup dialog. */
+.setup-dialog {width:min(92%,480px); max-height:90dvh; padding:0; color:var(--ink)}
+.setup-dialog .install {padding:clamp(16px,4vw,28px); width:100%; border:0}
+.setup-head,.setup-buttons {display:flex; align-items:center; justify-content:space-between; gap:12px}
+.setup-dialog h2 {font-size:20px; letter-spacing:-.035em}
+.dismiss {font-size:25px; line-height:1; padding:4px 8px; color:var(--quiet)}
+.setup-dialog progress {display:block; width:100%; height:5px; appearance:none; border:0; border-radius:4px; overflow:hidden; margin-top:14px; accent-color:var(--talkie)}
+.setup-dialog progress::-webkit-progress-bar {background:var(--line)}
+.setup-dialog progress::-webkit-progress-value {background:var(--talkie)}
+.setup-dialog .steps {display:block; margin:20px 0; font-size:15px}
+.setup-dialog h3 {font-size:23px; margin:16px 0 8px; line-height:1.2}
+.setup-dialog h3:focus {outline:none}
+.setup-buttons {border-top:1px solid var(--line); padding-top:18px; margin-top:18px; font-size:15px}
+.setup-buttons .next {margin-left:auto; padding:11px 16px; white-space:normal; line-height:1.3}
+.setup-buttons .back {white-space:nowrap}
+.setup-dialog .install-help {font-size:13px; margin-top:16px; color:var(--quiet)}
+.setup-dialog .install-help a {font-weight:500}
+@media(max-width:480px){.setup-dialog .steps {font-size:14px}.setup-dialog .preview {height:92px}}

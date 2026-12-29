@@ -27,20 +27,65 @@ dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close()
 })
 dialog.addEventListener("close", () => video.pause())
+// With scripts off, the guide is an ordinary section at #install.
+const guide = document.querySelector("#install")
+const setup = document.createElement("dialog")
+setup.className = "setup-dialog"
+setup.setAttribute("aria-labelledby", "install-title")
+setup.append(guide)
+document.body.append(setup)
+
+const steps = guide.querySelectorAll(".steps li")
+const progress = guide.querySelector("progress")
+const back = guide.querySelector(".back")
+const next = guide.querySelector(".next")
+const dismiss = guide.querySelector(".dismiss")
+const labels = ["I moved Talkie", "Talkie opened", "Done"]
+let currentStep = 0
+progress.max = steps.length
+progress.hidden = dismiss.hidden = guide.querySelector(".setup-buttons").hidden = false
+
+function showStep(index) {
+  currentStep = index
+  steps.forEach((step, i) => step.hidden = i !== index)
+  progress.value = index + 1
+  guide.querySelector("h2").textContent = "Set up Talkie · " + progress.value + " of " + progress.max
+  next.textContent = labels[index]
+  back.hidden = index === 0
+  const heading = steps[index].querySelector("h3")
+  heading.tabIndex = -1
+  if (!setup.open) setup.showModal()
+  setup.scrollTop = 0
+  heading.focus({preventScroll:true})
+}
+dismiss.addEventListener("click", () => setup.close())
+back.addEventListener("click", () => showStep(currentStep - 1))
+next.addEventListener("click", () => {
+  if (currentStep + 1 === steps.length) setup.close()
+  else showStep(currentStep + 1)
+})
+setup.addEventListener("close", () => {
+  if (location.hash === "#install") history.replaceState(null, "", location.pathname + location.search)
+})
+
 const verification = document.querySelector("#verify")
-function revealVerification() {
+function openLinkedHelp() {
+  if (location.hash === "#install") showStep(0)
+  else if (setup.open) setup.close()
   if (location.hash === "#verify") verification.open = true
 }
-revealVerification()
-window.addEventListener("hashchange", revealVerification)
-document.querySelector('a[href="#verify"]').addEventListener("click", () => verification.open = true)
+openLinkedHelp()
+window.addEventListener("hashchange", openLinkedHelp)
+guide.querySelector('a[href="#verify"]').addEventListener("click", () => {
+  setup.close()
+  verification.open = true
+})
 
 document.querySelectorAll('a[href$=".dmg"]').forEach(link => {
   link.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    // Leave the native download alone. Keep the next steps visible in this tab.
-    document.querySelector("#install-title").focus({preventScroll:true})
-    document.querySelector("#install").scrollIntoView()
+    // Leave the browser in charge of the file. Progress is user-confirmed.
+    showStep(0)
     window.goatcounter?.count?.({path: "download-dmg", title: "Requested Mac beta", event: true})
   })
 })

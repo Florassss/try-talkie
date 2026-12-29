@@ -14,7 +14,7 @@
 <meta property="og:description" content="Point at anything on your Mac and ask out loud.">
 <meta property="og:image" content="https://florassss.github.io/try-talkie/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="landing.css?v=2">
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -24,7 +24,7 @@
 <header class="wrap">
  <a class="brand" href="#top"><i></i>Talkie</a>
  <nav aria-label="Main"><a href="#install">Install</a><a href="#features">Features</a><a href="#apps">Integrations</a><a href="#faq">FAQ</a></nav>
- <a class="button compact" href="https://github.com/Florassss/talkie-landing/releases/download/v1.0-beta.1/Talkie-tester.dmg" download aria-describedby="warning">Download beta <svg class="icon"><use href="#download"/></svg></a>
+ <a class="button compact" href="https://github.com/Florassss/talkie-landing/releases/download/v1.0-beta.2/Talkie-tester.dmg" download aria-describedby="warning">Download beta <svg class="icon"><use href="#download"/></svg></a>
 </header>
 <main>
  <section class="wrap hero">
@@ -33,7 +33,7 @@
    <h1>Talk to your<br><em>screen.</em></h1>
    <p>Hold <kbd>⌃ Control</kbd> <kbd>⌥ Option</kbd>, circle anything on your Mac and ask out loud. Talkie answers by voice and points to what matters.</p>
    <div class="actions">
-    <a class="button" href="https://github.com/Florassss/talkie-landing/releases/download/v1.0-beta.1/Talkie-tester.dmg" download aria-describedby="warning"><svg class="icon"><use href="#download"/></svg>Download for Mac</a>
+    <a class="button" href="https://github.com/Florassss/talkie-landing/releases/download/v1.0-beta.2/Talkie-tester.dmg" download aria-describedby="warning"><svg class="icon"><use href="#download"/></svg>Download for Mac</a>
     <button id="watch" type="button" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M4 3Q4 1 6 2L18 9Q20 10 18 11L6 18Q4 19 4 17Z"/></svg>Watch demo</button>
    </div>
    <p class="small" id="warning">Free beta · macOS 14.2+ · Apple silicon &amp; Intel<br>Apple hasn’t notarized this beta. macOS may block it. <a href="#install">How to install</a></p>
@@ -77,8 +77,11 @@
   </div>
  </section>
  <section class="wrap section install" id="install" aria-labelledby="install-title">
-  <h2 id="install-title" tabindex="-1">Install Talkie <em>on your Mac.</em></h2>
-  <p>Downloading the file doesn’t install or open Talkie. Here’s what to do next.</p>
+  <div class="setup-head">
+   <h2 id="install-title">Set up Talkie</h2>
+   <button class="dismiss" aria-label="Close setup" hidden>×</button>
+  </div>
+  <progress aria-label="Setup progress" hidden></progress>
   <ol class="steps">
    <li>
     <div class="preview transfer" aria-hidden="true">
@@ -86,30 +89,34 @@
      <svg class="icon" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>
      <div><svg width="56" height="56" viewBox="0 0 56 56"><path fill="#3895df" d="M1 13Q1 9 5 9h14l6 5h26q4 0 4 4v26H1Z"/><rect x="1" y="17" width="54" height="32" rx="4" fill="#73c9ff"/><path d="m26 24 12 18m-8-18L18 42m-1-6h22" stroke="#2176b5" stroke-width="3" stroke-linecap="round"/></svg>Applications</div>
     </div>
-    <h3>1. Move Talkie to Applications</h3>
-    <p>In Finder, open <strong>Downloads</strong> and double-click <strong>Talkie-tester.dmg</strong>. In the window that opens, drag Talkie onto the Applications folder.</p>
+    <h3>Move Talkie to Applications</h3>
+    <p>Once the download finishes, open <strong>Downloads</strong> in Finder and double-click <strong>Talkie-tester.dmg</strong>. In the window that opens, drag Talkie onto the Applications folder.</p>
     <p>If no window appears, look under <strong>Locations</strong> in Finder’s sidebar for <strong>Talkie 1.0 (tester)</strong>.</p>
    </li>
    <li>
     <div class="preview" aria-hidden="true">
      <div class="security"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z"/><path d="M12 8v5m0 3v.1"/></svg>Privacy &amp; Security</div>
     </div>
-    <h3>2. Open the installed app</h3>
+    <h3>Open the installed app</h3>
     <p>In Finder’s menu bar, choose <strong>Go → Applications</strong>. Double-click <strong>Talkie</strong> there.</p>
-    <p>If macOS can’t verify this unnotarized beta, dismiss the alert. Only proceed if you trust the download.</p>
-    <p>Go to <strong>System Settings → Privacy &amp; Security</strong>. Scroll to Security, click <strong>Open Anyway</strong> next to Talkie and confirm. Stop if macOS reports malware.</p>
+    <p>If Talkie opens, continue to the next step. If macOS can’t verify this beta, dismiss the alert. Apple hasn’t notarized it.</p>
+    <p>Only if you trust the download, go to <strong>System Settings → Privacy &amp; Security</strong>. Scroll to Security, click <strong>Open Anyway</strong> next to Talkie and confirm. Stop if macOS reports malware.</p>
    </li>
    <li>
     <div class="preview menubar" aria-hidden="true">
      <div><i></i><svg class="icon" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8 16a6 6 0 0 1 8 0M12 20v-.3"/></svg><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>9:41 AM</div>
      <svg class="icon" viewBox="0 0 24 24"><path d="M12 22V3m-7 7 7-7 7 7"/></svg>
     </div>
-    <h3>3. Find the ring</h3>
+    <h3>Find the ring near the clock</h3>
     <p>Talkie has <strong>no Dock icon</strong>. Click the small ring at the top right of your Mac’s menu bar. If you can’t see it, open Talkie again from Applications to bring up the panel.</p>
     <p>Choose your Claude or ChatGPT plan, or enter an Anthropic API key. Follow the prompts for sign-in, Microphone, Accessibility, Screen Recording and, if needed, Speech Recognition. Reopen Talkie if asked.</p>
+    <div class="first-ask"><h4>After you click Start</h4><p>Hold <kbd>⌃ Control</kbd> and <kbd>⌥ Option</kbd> together. Ask “What’s on my screen?” Release both keys to hear the answer.</p></div>
    </li>
   </ol>
-  <div class="first-ask"><h3>Try your first question</h3><p>Hold <kbd>⌃ Control</kbd> and <kbd>⌥ Option</kbd> together. Ask “What’s on my screen?” Release both keys to hear the answer.</p></div>
+  <div class="setup-buttons" hidden>
+   <button class="back">← Back</button>
+   <button class="button next">I moved Talkie</button>
+  </div>
   <p class="install-help"><a href="#verify">Verify the download</a> · Need help? <a href="mailto:trytalkie@gmail.com">trytalkie@gmail.com</a></p>
  </section>
  <section class="wrap section" id="features">
@@ -132,7 +139,7 @@
   <h2>Common <em>questions.</em></h2>
   <div>
    <details id="verify"><summary>How do I verify the download?</summary>
-    <p>Save the <a href="https://github.com/Florassss/talkie-landing/releases/download/v1.0-beta.1/Talkie-tester.dmg.sha256" download>SHA-256 checksum</a> and the DMG in Downloads. With both original filenames intact, open Terminal, paste this command and press Return.</p>
+    <p>Save the <a href="https://github.com/Florassss/talkie-landing/releases/download/v1.0-beta.2/Talkie-tester.dmg.sha256" download>SHA-256 checksum</a> and the DMG in Downloads. With both original filenames intact, open Terminal, paste this command and press Return.</p>
     <pre><code>cd ~/Downloads &amp;&amp; shasum -a 256 -c Talkie-tester.dmg.sha256</code></pre>
     <p>Look for <strong>Talkie-tester.dmg: OK</strong>. This checks that the file matches the published beta. If the check fails or macOS reports malware, don’t open it. Contact <a href="mailto:trytalkie@gmail.com">support</a>.</p>
    </details>
@@ -144,11 +151,11 @@
   </div>
  </section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><i></i>Talkie</a><a href="mailto:trytalkie@gmail.com">trytalkie@gmail.com</a><span>Built on <a href="https://github.com/farzaa/clicky">Clicky</a> by Farza</span><a href="https://github.com/Florassss/talkie-landing/releases/download/v1.0-beta.1/Talkie-tester.dmg" download aria-describedby="warning">Download Mac beta ↓</a></footer>
+<footer class="wrap"><a class="brand" href="#top"><i></i>Talkie</a><a href="mailto:trytalkie@gmail.com">trytalkie@gmail.com</a><span>Built on <a href="https://github.com/farzaa/clicky">Clicky</a> by Farza</span><a href="https://github.com/Florassss/talkie-landing/releases/download/v1.0-beta.2/Talkie-tester.dmg" download aria-describedby="warning">Download Mac beta ↓</a></footer>
 <dialog aria-label="Talkie walkthrough"><button class="close" aria-label="Close video">×</button>
  <video controls playsinline preload="none" poster="media/talkie-walkthrough-poster.jpg" src="media/talkie-walkthrough.mp4" aria-label="Talkie explaining a sign-in flow"></video>
 </dialog>
 <script data-goatcounter="https://talkie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="landing.js"></script>
+<script src="landing.js?v=2"></script>
 </body>
 </html>
