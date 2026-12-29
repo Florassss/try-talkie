@@ -27,12 +27,20 @@ dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close()
 })
 dialog.addEventListener("close", () => video.pause())
-document.querySelector('a[href="#install"]').addEventListener("click", () => {
-  document.querySelector("#install").open = true
-})
+const verification = document.querySelector("#verify")
+function revealVerification() {
+  if (location.hash === "#verify") verification.open = true
+}
+revealVerification()
+window.addEventListener("hashchange", revealVerification)
+document.querySelector('a[href="#verify"]').addEventListener("click", () => verification.open = true)
 
 document.querySelectorAll('a[href$=".dmg"]').forEach(link => {
-  link.addEventListener("click", () => window.goatcounter?.count?.({
-    path: "download-dmg", title: "Requested Mac beta", event: true
-  }))
+  link.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    // Leave the native download alone. Keep the next steps visible in this tab.
+    document.querySelector("#install-title").focus({preventScroll:true})
+    document.querySelector("#install").scrollIntoView()
+    window.goatcounter?.count?.({path: "download-dmg", title: "Requested Mac beta", event: true})
+  })
 })

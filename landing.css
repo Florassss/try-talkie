@@ -144,3 +144,30 @@ video {display:block; width:100%}
  footer {gap:16px; flex-direction:column}
 }
 @media(max-width:380px) {.actions {flex-direction:column}}
+
+/* The install guide stays available even without JavaScript. */
+#warning a,.install-help a {color:var(--you); font-weight:600}
+.install {padding-block:clamp(32px,4vw,64px)}
+.install h2:focus {outline:none}
+.install>p {margin-top:14px}
+.steps {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4%; list-style:none; margin:32px 0; padding:0}
+.steps p+p {margin-top:12px}
+.steps strong,#verify strong {color:var(--ink); font-weight:560}
+.preview {height:112px; border-radius:14px; background:#1a1b1f; display:flex; align-items:center; justify-content:center; gap:18px; font-size:13px; font-weight:500}
+.transfer div {display:grid; justify-items:center; gap:2px; width:85px}
+.transfer>.icon,.menubar>.icon {color:var(--you); width:26px; height:26px}
+.security,.menubar div {display:flex; gap:12px; align-items:center; padding:10px 16px; border-radius:10px; background:#303137; border:1px solid #4a4d54; font-size:15px}
+.security .icon {color:var(--you); width:24px; height:24px}
+.menubar {flex-direction:column; gap:5px}
+.menubar div {width:218px; justify-content:space-between}
+.menubar i {height:15px; width:15px; border:2.5px solid white; border-radius:50%; outline:2px solid var(--you); outline-offset:6px}
+.menubar>.icon {transform:translateX(-85px)}
+.first-ask {background:#1a1b1f; border-left:3px solid var(--talkie); border-radius:0 10px 10px 0; padding:18px 22px}
+.first-ask h3 {margin:0 0 6px; font-size:18px; color:var(--talkie)}
+.install-help {font-size:14px}
+#verify pre {white-space:pre-wrap; overflow-wrap:anywhere; background:#1a1b1f; padding:14px; border-radius:8px; margin-top:16px; font-size:14px}
+@media(max-width:910px) {
+ .steps {grid-template-columns:1fr; gap:32px}
+ .steps h3 {margin-top:12px}
+}
+@media(max-width:760px) {nav {display:none}}
