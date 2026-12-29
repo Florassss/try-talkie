@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 700" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="sky" x2="0.32" y2="1">
+   <stop stop-color="#7777dc"/><stop offset=".35" stop-color="#c0b4ff"/><stop offset=".62" stop-color="#ffd0bf"/><stop offset=".87" stop-color="#ff9e69"/>
+  </linearGradient>
+  <linearGradient id="mountain" x2=".16" y2="1">
+   <stop stop-color="#8166c2"/><stop offset=".8" stop-color="#f496a2"/>
+  </linearGradient>
+  <linearGradient id="hill" x2=".27" y2="1">
+   <stop stop-color="#3d3b98"/><stop offset=".9" stop-color="#a376ce"/>
+  </linearGradient>
+  <linearGradient id="earth" x2=".9" y2=".4">
+   <stop stop-color="#282857"/><stop offset=".72" stop-color="#5450b3"/><stop offset="1" stop-color="#7770cd"/>
+  </linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs>
+ <path fill="url(#sky)" d="M0 0H880V700H0Z"/>
+ <circle cx="774" cy="164" r="61" fill="#fff8d9"/>
+ <path fill="url(#mountain)" d="M0 340Q112 350 285 417T720 344L880 242V700H0Z"/>
+ <path fill="#ffe0ba" opacity=".6" d="M0 438H880V700H0Z"/>
+ <path fill="url(#hill)" d="M0 171C120 219 166 374 319 417S705 466 880 596V700H0Z"/>
+ <path fill="#474095" d="M880 306C770 323 619 492 487 514S195 573 0 690V700H880Z"/>
+ <path fill="url(#earth)" d="M0 332C157 442 258 472 450 569S756 627 880 648V700H0Z"/>
+ <path fill="#292553" d="M880 456C749 511 582 678 170 700H880Z"/>
+ <path fill="#161536" d="M0 511C141 650 320 651 434 700H0Z"/>
+ <path filter="url(#grain)" opacity=".35" style="mix-blend-mode:soft-light" d="M0 0H880V700H0Z"/>
+</svg>
