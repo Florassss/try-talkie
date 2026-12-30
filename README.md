@@ -1,189 +1,94 @@
-# Talkie for Mac
+<p align="center">
+  <img src="talkie-mac.png" width="80" height="80" alt="">
+</p>
 
-Talk through a UI change, circle the part you mean, and hand it to Claude Code or Codex. Talkie can keep working in the background while you record and edit a screen demo.
+<h1 align="center">Talkie for Mac</h1>
 
-[Download the Mac beta](https://florassss.github.io/try-talkie/) · [Installation help](https://florassss.github.io/try-talkie/#install) · [Support](mailto:trytalkie@gmail.com)
+<p align="center">
+  <strong>Circle anything on your screen and ask about it out loud.</strong><br>
+  Talkie answers by voice and points to the details. Send fixes to Claude Code or Codex.
+</p>
 
-**Apple hasn’t notarized this beta.** macOS may block the first launch. Follow the installation guide to verify your download and open Talkie. Beta 3 and later check for signed updates daily.
+<p align="center">
+  <strong><a href="https://florassss.github.io/try-talkie/">Download for Mac</a></strong>
+  · <a href="https://florassss.github.io/try-talkie/media/talkie-walkthrough.mp4">Watch demo (43s)</a>
+  · <a href="https://florassss.github.io/try-talkie/#install">Setup</a>
+</p>
 
-This repository hosts the website, Mac beta downloads, the signed update feed, and the open-source SDK below. The Mac app source is private. The MIT license covers the SDK and CLI.
+<p align="center">Free beta · macOS 14.2+ · Apple silicon &amp; Intel</p>
 
-## TalkieDelegationKit
+[![Talkie highlights the token exchange in a code editor and diagrams the GitHub sign-in flow in a sidebar. Watch the walkthrough.](media/talkie-walkthrough-poster.jpg)](https://florassss.github.io/try-talkie/media/talkie-walkthrough.mp4)
 
-Hand a brief to Claude Code or Codex, let it work headlessly in a folder, and get back a structured report that says what changed, how it was checked, and whether it needs you.
+> **For the Mac app**, get `Talkie-tester.dmg` from the [Talkie website](https://florassss.github.io/try-talkie/). GitHub’s “Latest” release may be the developer SDK. Apple hasn’t notarized this beta, so macOS may block the first launch.
 
-TalkieDelegationKit is the job harness from Talkie, pulled out so any app or script can use it. It ships as:
+## Try it on your own screen
 
-- **`TalkieDelegationKit`**, a Swift library (macOS 13+, also builds on Linux). Foundation only, no dependencies.
-- **`delegate`**, a command line tool on the same library. It prints JSON, so TypeScript, Python or shell scripts can use it without a Swift toolchain.
+Hold <kbd>Control</kbd> + <kbd>Option</kbd> and drag a circle around the part you mean. Ask your question, then release both keys. You can also just speak.
 
-It runs the agent CLIs you already have installed and signed in (`claude`, `codex`). It doesn't call any model API itself.
+| Task | Try saying | What happens |
+| --- | --- | --- |
+| Design review | “Why does this button look disabled?” | Talkie looks at the button in context and suggests a change you can try. |
+| Code walkthrough | “Walk me through how sign-in works here.” | Follow the explanation by voice and see the steps in the sidebar. |
+| Background coding | “Ask Codex to line this button up with the search box.” | Talkie sends the marked area with the task. Keep working and check **Jobs** for the result. |
+| Screen recording | “Record my screen.” | Draw on the recording or ask Talkie a question while you record. |
+| Video editing | “Cut the last five seconds.” | Review the cut, say “Undo that cut” if needed, then say “Export this video” to save an MP4. |
 
-## Send a marked screenshot
+**Want to review a coding task first?** Ask Talkie to draft it. You can inspect or remove the attached screenshots before sending. A direct request can start a background job immediately.
 
-Circle a layout problem in a screenshot, save it as a PNG or JPEG, then attach it to a job.
+## Get started
 
-```sh
-delegate run --agent codex --folder ~/code/web --image marked.png \
-  --goal "Align the circled button with the search field" \
-  --done-when "Both controls share a baseline on mobile and desktop" --no-commit
-```
+1. **Install Talkie.** [Verify the download](https://florassss.github.io/try-talkie/#verify), open the disk image, drag Talkie into **Applications**, then launch it from there.
+2. **Find the ring.** Click the small ring near the clock in your Mac’s menu bar. Talkie has no Dock icon.
+3. **Choose how to get answers.** Sign in to your Claude plan through Claude Code or your ChatGPT plan through Codex, or enter an Anthropic API key. The beta is free. Your provider’s fees and usage limits apply.
+4. **Follow the permission prompts.** Enable Microphone, Accessibility, Screen Recording, and Speech Recognition if requested. Reopen Talkie if macOS asks.
+5. **Ask your first question.** Click **Start**, hold <kbd>Control</kbd> + <kbd>Option</kbd>, and ask “What’s on my screen?” Release the keys to hear the answer.
 
-Repeat `--image` to include multiple references in order (20 MiB total in the CLI). Paths are relative to the calling directory. Both Claude Code and Codex accept screenshots on new jobs and on `--continue` with `--message`. The kit accepts images you provide. It never captures your screen.
+<details>
+<summary><strong>macOS won’t open Talkie</strong></summary>
 
-```swift
-import Foundation
-import TalkieDelegationKit
+Try opening Talkie from Applications first. If macOS says it can’t verify the developer, dismiss the alert. Only if you trust the download, open **System Settings → Privacy & Security**, find Talkie under **Security**, then choose **Open Anyway**. This option may only appear for an hour after your first attempt.
 
-let image = try Screenshot(data: Data(contentsOf: screenshotURL))
-let result = await runner.run(job, screenshots: [image])
-// For streaming progress, use await runner.start(job, screenshots: [image]).
-```
+**Stop if the checksum fails or macOS reports malware.** [Email support](mailto:trytalkie@gmail.com) before continuing.
 
-The selected agent receives the images and may retain them in its session. Crop out sensitive content first. The kit keeps attachments separate from saved jobs, skips them for automatic reviewers, and removes temporary Codex files after each run. Agent reports can still describe what they saw.
+</details>
 
-## The contract
+<details>
+<summary><strong>How do updates work?</strong></summary>
 
-Every job starts from a **brief** with fixed fields:
+Starting with Beta 3, Talkie checks for signed updates daily and asks before installing. To check now, click the menu bar ring and choose **You → Check for updates**.
 
-| Field | Meaning |
-|---|---|
-| `title` | Short name for lists and cards |
-| `intent` | What should be true when it's done (rendered as `Goal:`) |
-| `doneWhen` | Checkable conditions that mean it's finished |
-| `owns` | Files or folders the agent may change (empty = whole folder) |
-| `mustNot` | Things it must not do |
-| `context` | Background, links, earlier attempts |
+If you have Beta 1 or 2, quit Talkie and [download the current beta](https://florassss.github.io/try-talkie/) once. Drag it into Applications, choose **Replace**, then reopen Talkie. macOS may ask for permissions again.
 
-Every job ends with a **report** with fixed fields, which the agent is told to write and TalkieDelegationKit parses: `Outcome`, `Changed`, `Checked`, `Needs you`, `Noticed`. A job whose report has a real `Needs you` ends with status **`needsYou`** instead of `finished`. You answer it by continuing the session.
+</details>
 
-Harness rules every worker gets: don't stop to ask, make reasonable choices; stop and ask under "Needs you" only for decisions that change the goal, delete a lot, or pick between real alternatives; stay inside `owns`; commit only its own files (`git add <files>`, never `-A`); never push, switch branches or rewrite history. Claude Code workers can run only `git status/diff/add/commit`; Codex runs in its `workspace-write` sandbox.
+<details>
+<summary><strong>What can Talkie see and hear?</strong></summary>
 
-Advisory, never blocking:
+Your question, screenshots, and relevant context can go to your selected AI provider. Review what’s visible on your displays before asking. Under **You**, choose whether Talkie can use your screen, recent coding sessions, code, page, or notes.
 
-- **One writer per folder.** Starting a second writing job in the same folder (or one inside or around it) returns a `.folderBusy` warning.
-- **Attention budget.** More than 4 jobs running at once (configurable) returns a `.manyJobs` warning.
-- **Weak brief.** A brief with no goal or no "done when" returns a `.weakBrief` warning.
+For a coding job, Talkie can send a crop of each marked area, including nearby content. Your agent may retain a copy. Hands-free replies and recording can keep the microphone active after you release the shortcut.
 
-Optional, off by default: a **reviewer** job. With `review: .afterChanges(agent:)`, after a worker finishes with changes a read-only agent checks them against the brief, and its report lands in `outcome.review`.
+</details>
 
-## Download
+<details>
+<summary><strong>How do I keep a question out of my recording?</strong></summary>
 
-Each [SDK release](https://github.com/Florassss/try-talkie/releases) has a zip and a DMG (same contents) with a prebuilt `TalkieDelegationKit.xcframework` (drag it into Xcode, set Embed & Sign), the `delegate` command line tool, and a short README. No Swift Package Manager needed.
+Pause with <kbd>Option</kbd> + <kbd>Command</kbd> + <kbd>P</kbd> before asking. While recording, Talkie’s visible marks and answers appear in the video. **Mic** includes your narration and **Mac sound** includes spoken replies. Push-to-talk still uses the microphone for questions when **Mic** is off.
 
-Direct link to the newest DMG: https://github.com/Florassss/try-talkie/releases/latest/download/TalkieDelegationKit.dmg
+</details>
 
-## Swift Package Manager
+## Build with TalkieDelegationKit
 
-If you previously used the standalone TalkieDelegationKit repository, change its URL to the one below and use `.product(name: "TalkieDelegationKit", package: "try-talkie")` in your target. The Swift import stays the same.
+Bring background coding jobs to your own app or script. The open-source Swift library and `delegate` command-line tool send a brief and optional screenshots to Claude Code or Codex. You get a structured report of what changed, what the agent checked, and any decisions it needs from you.
 
-```swift
-// Package.swift
-.package(url: "https://github.com/Florassss/try-talkie.git", from: "0.2.0")
-```
+[Developer guide](docs/delegation-kit.md) · [Swift Package Manager](docs/delegation-kit.md#swift-package-manager) · [CLI examples](docs/delegation-kit.md#command-line) · [SDK changelog](CHANGELOG.md)
 
-```swift
-import TalkieDelegationKit
+The [MIT license](LICENSE) covers the SDK and CLI. The Talkie Mac app source is private.
 
-let runner = JobRunner(configuration: RunnerConfiguration(
-    policy: HarnessPolicy(hostDescription: "MyApp, their assistant"),
-    review: .off
-))
+## Feedback and support
 
-let job = Job(
-    agent: .claudeCode,
-    brief: Brief(
-        title: "Fix login redirect",
-        intent: "After signing in, people land on the page they came from.",
-        doneWhen: ["Signing in from /settings returns to /settings", "Auth tests pass"],
-        owns: ["src/auth/"],
-        mustNot: ["Change the session cookie format"]
-    ),
-    folderPath: "/Users/me/code/web"
-)
+[Report a bug](https://github.com/Florassss/try-talkie/issues/new) or email [trytalkie@gmail.com](mailto:trytalkie@gmail.com). Include your macOS version, Talkie version, and the steps that led to the problem. GitHub issues are public, so remove private details from screenshots and logs.
 
-let handle = await runner.start(job)
-for warning in handle.warnings { print("warning:", warning) }
+If Talkie helped you, star this repo or follow [@trytalkie on X](https://x.com/trytalkie) for updates.
 
-for await event in handle.events {
-    switch event {
-    case .step(let step): print("·", step)            // "Editing redirect.ts"
-    case .session(let id): print("session", id)
-    case .reviewStarted: print("reviewing…")
-    case .finished(let outcome):
-        switch outcome.status {
-        case .needsYou:
-            print("Needs you:", outcome.report?.needsYou ?? "")
-            // Later, with the person's answer:
-            // runner.start(.continuing(job, sessionID: outcome.sessionID!, message: answer))
-        case .finished: print(outcome.report?.outcome ?? "", outcome.changedFiles, outcome.commits)
-        default: print(outcome.status, outcome.failureReason?.description ?? "")
-        }
-    }
-}
-```
-
-`runner.stop(jobID)` stops a job (its stream ends with `.stopped`). Claude Code continuations fork the session (`--fork-session`), so a session open in a terminal is never written to. `Job`, `JobOutcome`, `Brief` and `Report` are `Codable` so hosts can save them.
-
-## Command line
-
-```sh
-delegate template > brief.json          # example brief
-delegate run --brief brief.json --folder ~/code/web --json
-delegate run --goal "Add a dark mode toggle" --done-when "Toggle persists" --owns src/settings/
-delegate run --continue <session-id> --message "Keep the v1 API" --folder ~/code/web
-delegate run --brief brief.json --review            # optional reviewer
-echo "$FINAL_MESSAGE" | delegate parse-report       # just the parser
-```
-
-Progress goes to standard error, the result to standard output. Exit codes: `0` done, `2` needs you, `1` failed, `130` stopped. From Node:
-
-```js
-const { execFile } = require("node:child_process");
-execFile("delegate", ["run", "--brief", "brief.json", "--folder", dir, "--json"], (err, stdout) => {
-  const { outcome } = JSON.parse(stdout);
-  if (outcome.status === "needs_you") ask(outcome.report.needsYou);
-});
-```
-
-## Build and test
-
-```sh
-swift build
-swift test          # uses local stand-ins for Claude Code and Codex
-scripts/build-sdk.sh 0.2.0 && scripts/verify-sdk.sh 0.2.0   # the downloadable zip (needs Xcode)
-```
-
-This is a standalone package, so `swift build` here doesn't touch Talkie's app signature. Talkie itself is still built with Xcode Cmd+R.
-
-## Using it from Talkie
-
-Add the folder as a local package in Xcode (File > Add Package Dependencies > Add Local…), link `TalkieDelegationKit` to the Talkie target, then map types:
-
-| Talkie | TalkieDelegationKit |
-|---|---|
-| `TalkieBackgroundJobCommand` | `AgentCommands` |
-| `TalkieBackgroundJobRunner` | `JobRunner` (an actor; hop to the main actor for UI) |
-| `TalkieJobReport` | `Report` |
-| `TalkieBackgroundJobStatus` | `JobStatus` (same raw values, including `needs_you`) |
-| `CodingAgentKind` | `AgentKind` |
-
-Talkie keeps its own things: the job card, the glance strip, spoken notices, the conversation archive, and the sign-in token from its Keychain (pass it as `EnvironmentPolicy(addedVariables: ["CLAUDE_CODE_OAUTH_TOKEN": token])`).
-
-## Releasing
-
-Releases are automatic. To ship a version:
-
-1. Bump `version` in `Sources/delegate/main.swift` (e.g. `0.2.1`).
-2. Add a `## 0.2.1` section to `CHANGELOG.md`; it becomes the release notes.
-3. Merge to `main`.
-
-The Release workflow sees a version with no release yet, runs the tests, builds and checks the zip and DMG, and publishes release `v0.2.1` (which creates the tag). Pushes that don't change the version do nothing. **Actions → Release → Run workflow** does the same by hand, for example to retry a failed run. CI also builds the zip on every push and pull request, as a downloadable workflow artifact.
-
-### How this fits with Talkie
-
-TalkieDelegationKit is the open part: public source, MIT, and public releases that anyone can download. The [Talkie Mac app](https://florassss.github.io/try-talkie/) keeps its own implementation and ships separately. Its source stays private.
-
-## Status
-
-0.2.0 is an early release. The automated suite uses local test agents and requires no model credentials.
+Built on [Clicky](https://github.com/farzaa/clicky) by Farza.
