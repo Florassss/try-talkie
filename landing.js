@@ -16,7 +16,7 @@ choices.forEach((button, index) => {
     document.querySelector(".answer span:last-child").textContent = answer
   })
 })
-const dialog = document.querySelector("dialog")
+const dialog = document.querySelector('#walkthrough')
 const video = dialog.querySelector("video")
 document.querySelector("#watch").addEventListener("click", () => {
   dialog.showModal()
@@ -81,11 +81,38 @@ guide.querySelector('a[href="#verify"]').addEventListener("click", () => {
   verification.open = true
 })
 
+// Keep the release links usable without scripts and across new beta builds.
+const invite = document.querySelector("#download-invite")
+const continueDownload = document.querySelector("#continue-download")
+const downloadSession = "talkie-download-started"
+let downloaded = false
+try { downloaded = sessionStorage.getItem(downloadSession) === "yes" } catch {}
+
+function startDownloadGuide() {
+  downloaded = true
+  try { sessionStorage.setItem(downloadSession, "yes") } catch {}
+  showStep(0)
+  window.goatcounter?.count?.({path: "download-dmg", title: "Requested Mac beta", event: true})
+}
+
 document.querySelectorAll('a[href$=".dmg"]').forEach(link => {
   link.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    // Leave the browser in charge of the file. Progress is user-confirmed.
-    showStep(0)
-    window.goatcounter?.count?.({path: "download-dmg", title: "Requested Mac beta", event: true})
+    if (downloaded) return startDownloadGuide()
+    continueDownload.href = link.href
+    invite.showModal()
+    event.preventDefault()
+    continueDownload.focus({preventScroll:true})
+    window.goatcounter?.count?.({path: "download-invite", title: "Saw download prompt", event: true})
   })
+})
+invite.querySelector(".dismiss").addEventListener("click", () => invite.close())
+invite.querySelectorAll("[data-social]").forEach(link => {
+  link.addEventListener("click", () => {
+    window.goatcounter?.count?.({path: "download-" + link.dataset.social, title: link.dataset.social === "github" ? "Opened Talkie on GitHub" : "Opened Talkie on X", event: true})
+  })
+})
+continueDownload.addEventListener("click", () => {
+  invite.close()
+  startDownloadGuide()
 })

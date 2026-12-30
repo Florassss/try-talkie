@@ -188,3 +188,15 @@ video {display:block; width:100%}
 .setup-dialog .install-help {font-size:13px; margin-top:16px; color:var(--quiet)}
 .setup-dialog .install-help a {font-weight:500}
 @media(max-width:480px){.setup-dialog .steps {font-size:14px}.setup-dialog .preview {height:92px}}
+
+#download-invite {width:min(92%,460px); max-height:90dvh; padding:clamp(20px,4vw,30px); color:var(--ink); border-radius:22px}
+#download-invite .brand {font-size:19px; letter-spacing:-.6px; gap:8px}
+#download-invite .brand i {width:20px; height:20px}
+#download-invite h2 {font-size:clamp(32px,7vw,43px); margin:24px 0 12px}
+#invite-description {font-size:16px}
+.invite-links {display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 12px}
+.invite-links a {display:flex; align-items:center; justify-content:center; flex:1 0 auto; gap:8px; padding:12px; border-radius:11px; border:1px solid #4a4d54; font-size:15px; font-weight:550}
+.invite-links a:hover {border-color:var(--you); background:#1a1b1f}
+.invite-links span {font-size:14px; color:var(--quiet)}
+.invite-links .icon {color:var(--talkie)}
+.invite-note {font-size:13px; text-align:center; margin-top:14px}
