@@ -23,7 +23,7 @@
 </defs></svg>
 <header class="wrap">
  <a class="brand" href="#top"><i></i>Talkie</a>
- <nav aria-label="Main"><a href="#install">Install</a><a href="#features">Features</a><a href="#apps">Integrations</a><a href="#faq">FAQ</a></nav>
+ <nav aria-label="Main"><a href="#install">Install</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav>
  <a class="button compact" href="https://github.com/Florassss/talkie-landing/releases/download/v1.0-beta.2/Talkie-tester.dmg" download aria-describedby="warning">Download beta <svg class="icon"><use href="#download"/></svg></a>
 </header>
 <main>
@@ -127,14 +127,6 @@
    <article><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg><h3>Record and edit by voice</h3><p>Ask questions while you record a walkthrough. Then say “Cut the last five seconds” or “Remove filler words” before exporting an MP4.</p></article>
   </div>
  </section>
- <section class="wrap section split" id="apps">
-  <div><h2>Ask across <em>your apps.</em></h2><p>Connect through Claude Code in <strong>You → Apps</strong>. Talkie can look things up right away. You review changes before they run.</p></div>
-  <dl>
-   <div><dt>GitHub &amp; Linear</dt><dd>“Which pull requests need my review?”</dd></div>
-   <div><dt>Notion &amp; Google Drive</dt><dd>“Find the latest launch brief.”</dd></div>
-   <div><dt>Slack, Gmail &amp; Google Calendar</dt><dd>“What did Maya ask me before our meeting?”</dd></div>
-  </dl>
- </section>
  <section class="wrap section split" id="faq">
   <h2>Common <em>questions.</em></h2>
   <div>
@@ -144,8 +136,8 @@
     <p>Look for <strong>Talkie-tester.dmg: OK</strong>. This checks that the file matches the published beta. If the check fails or macOS reports malware, don’t open it. Contact <a href="mailto:trytalkie@gmail.com">support</a>.</p>
    </details>
    <details><summary>Why don’t I see Open Anyway?</summary><p>First try opening Talkie from Applications. If macOS can’t verify the app, check System Settings → Privacy &amp; Security within an hour of that attempt. On a managed Mac, your administrator may restrict this option.</p></details>
-   <details><summary>How do I update the beta?</summary><p>Quit Talkie, then follow the <a href="#install">installation steps</a> with the new DMG. Choose Replace when Finder asks. You may need to grant permissions again.</p></details>
-   <details><summary>Is Talkie free?</summary><p>The beta is free. For answers, use your own Claude or ChatGPT plan through its CLI, or enter an Anthropic API key. Your provider’s fees and usage limits apply. Connected apps require Claude Code and the corresponding connectors.</p></details>
+   <details><summary>How do I update the beta?</summary><p>Starting with beta 3, Talkie checks daily and asks before installing a signed update. To check now, open the menu bar ring and choose <strong>You → Check for updates</strong>.</p><p>Coming from beta 1 or 2? Quit Talkie and <a href="#install">install the latest DMG</a> once. Choose Replace in Applications and reopen Talkie. macOS may ask for permissions again. Apple hasn’t notarized this beta.</p></details>
+   <details><summary>Is Talkie free?</summary><p>The beta is free. For answers, use your own Claude or ChatGPT plan through its CLI, or enter an Anthropic API key. Your provider’s fees and usage limits apply.</p></details>
    <details><summary>What can Talkie see and hear?</summary><p>Microphone access lets Talkie hear questions. Accessibility and Screen Recording let it read and point at your screen. Your questions, screenshots and relevant context can go to your selected AI provider. Review what’s visible before asking. Hands-free replies and recording can keep the mic active beyond the shortcut.</p></details>
    <details><summary>Which Macs can run Talkie?</summary><p>Intel and Apple silicon Macs running macOS Sonoma 14.2 or later. After setup, hold Control and Option together to ask your first question.</p></details>
   </div>
