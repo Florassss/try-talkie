@@ -1,0 +1,28 @@
+# On pushes to main and on pull requests: run the tests, build the downloadable SDK
+# zip and DMG, check them, and keep them as a workflow artifact for a week.
+name: CI
+on:
+  push:
+    branches: [main]
+    paths: ['Sources/**', 'Tests/**', 'Package.swift', 'scripts/**', 'sdk/**', '.github/workflows/**']
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests
+        run: swift test
+      - name: Build the SDK zip
+        run: scripts/build-sdk.sh "ci-${GITHUB_SHA::7}"
+      - name: Check the SDK zip
+        run: scripts/verify-sdk.sh "ci-${GITHUB_SHA::7}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TalkieDelegationKit-sdk
+          path: |
+            .build/sdk/TalkieDelegationKit-*.zip
+            .build/sdk/TalkieDelegationKit-*.dmg
+            .build/sdk/SHA256SUMS.txt
+          retention-days: 7
