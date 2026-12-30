@@ -5,14 +5,14 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>Talkie</title>
         <item>
             <title>1.0</title>
-            <pubDate>Tue, 29 Dec 2026 22:29:33 -0800</pubDate>
+            <pubDate>Tue, 29 Dec 2026 22:50:57 -0800</pubDate>
             <sparkle:version>3</sparkle:version>
             <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/Florassss/talkie-landing/releases/download/v1.0-beta.3/Talkie-tester.dmg" length="11851840" type="application/octet-stream" sparkle:edSignature="lOVY9jT8SVO6FWlH5Va5Qfz6nNbCkkwi8YnKWw/X4ohW5w61Mh+MsZFpbBh/LS62guYN1SpCL1CziroQvgUuDg=="></enclosure>
+            <enclosure url="https://github.com/Florassss/try-talkie/releases/download/app-v1.0-beta.3/Talkie-tester.dmg" length="11851840" type="application/octet-stream" sparkle:edSignature="lOVY9jT8SVO6FWlH5Va5Qfz6nNbCkkwi8YnKWw/X4ohW5w61Mh+MsZFpbBh/LS62guYN1SpCL1CziroQvgUuDg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 8ImzbuFpLmSAgrJk3nCdRGZ0kxgm4V9BYlrJcQsHMT/EcqZjNe6xSKyr8qlhWRHEzRCpa+yvNjQZT3GF8bTlDg==
+edSignature: txy4O86L2L9b09VEIeEci6Sv2xiU99N2pmlKw70acqnlYR+AoXvw2URbJaG9nyENJoCl9cD0cDToQ4NKbp0TAw==
 length: 1047
 -->

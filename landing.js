@@ -109,7 +109,7 @@ document.querySelectorAll('a[href$=".dmg"]').forEach(link => {
 invite.querySelector(".dismiss").addEventListener("click", () => invite.close())
 invite.querySelectorAll("[data-social]").forEach(link => {
   link.addEventListener("click", () => {
-    window.goatcounter?.count?.({path: "download-" + link.dataset.social, title: link.dataset.social === "github" ? "Opened DelegationKit on GitHub" : "Opened Talkie on X", event: true})
+    window.goatcounter?.count?.({path: "download-" + link.dataset.social, title: link.dataset.social === "github" ? "Opened Talkie on GitHub" : "Opened Talkie on X", event: true})
   })
 })
 continueDownload.addEventListener("click", () => {
