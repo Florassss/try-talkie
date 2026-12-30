@@ -5,7 +5,7 @@ import Foundation
 // Progress goes to standard error; the result goes to standard output.
 // Exit codes: 0 done, 2 needs you, 1 failed, 130 stopped.
 
-let version = "0.1.1"
+let version = "0.2.0"
 
 let usage = """
     delegate \(version): hand a brief to Claude Code or Codex and get a structured report back.
@@ -26,6 +26,7 @@ let usage = """
       --must-not TEXT                 Repeatable
       --continue SESSION_ID           Pick up an agent session (e.g. to answer its "Needs you")
       --message TEXT                  What to send into that session
+      --image FILE                    PNG or JPEG reference. Repeatable, up to 20 MiB combined
       --review [claude|codex]         Run the optional read-only reviewer after a job with changes
       --no-commit                     Don't let the agent commit
       --host TEXT                     Who the agent is told started it. Default: "a delegate command"
@@ -65,7 +66,7 @@ struct Options {
     var flags: Set<String> = []
 
     static let valueOptions: Set<String> = ["--agent", "--folder", "--brief", "--title", "--goal", "--context", "--done-when",
-                                            "--owns", "--must-not", "--continue", "--message", "--host", "--timeout"]
+                                            "--owns", "--must-not", "--continue", "--message", "--image", "--host", "--timeout"]
     static let flagOptions: Set<String> = ["--no-commit", "--json"]
 
     init(_ arguments: ArraySlice<String>) {
@@ -153,7 +154,20 @@ func runCommand(_ options: Options) async -> Int32 {
     interruptSource.setEventHandler { Task { await runner.stop(job.id) } }
     interruptSource.resume()
 
-    let handle = await runner.start(job)
+    var remaining = 20 * 1024 * 1024
+    let screenshots = options.list("--image").map { path -> Screenshot in
+        do {
+            let file = try FileHandle(forReadingFrom: URL(fileURLWithPath: path))
+            defer { try? file.close() }
+            let data = try file.read(upToCount: remaining + 1) ?? Data()
+            guard data.count <= remaining else { fail("screenshots exceed 20 MiB combined") }
+            remaining -= data.count
+            return try Screenshot(data: data)
+        } catch {
+            fail("can't attach \(path): \(error.localizedDescription)")
+        }
+    }
+    let handle = await runner.start(job, screenshots: screenshots)
     for warning in handle.warnings { printError("warning: \(warning)") }
     printError("Started \(agent.displayName) in \(job.folderName): \(brief.title)")
     var finalOutcome: JobOutcome?

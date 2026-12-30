@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
+
+- Attach marked PNG or JPEG screenshots to new and resumed Claude Code and Codex jobs. Use repeatable `--image FILE` flags or pass `screenshots:` to Swift’s `JobRunner.start` and `run`.
+- Keep attachments out of serialized jobs and automatic reviews. Codex temporary files are private to each run and cleaned up on exit.
+- Preserve timeouts when an agent stops reading a large prompt.
+
 
 - Releases are automatic: merging a new version to `main` publishes it (no draft step). The notes come from this file.
 

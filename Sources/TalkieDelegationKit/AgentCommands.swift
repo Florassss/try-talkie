@@ -216,15 +216,20 @@ public enum AgentCommands {
     /// `codex exec` in the folder, writing its final message to a file. The
     /// prompt goes in on standard input (`-`).
     public static func codexArguments(for job: Job, answerFilePath: String, availableFlags: String) -> [String] {
+        codexArguments(for: job, answerFilePath: answerFilePath, availableFlags: availableFlags, imagePaths: [])
+    }
+
+    static func codexArguments(for job: Job, answerFilePath: String, availableFlags: String, imagePaths: [String]) -> [String] {
+        let images = imagePaths.flatMap { ["--image", $0] }
         let sandbox = job.writes ? "workspace-write" : "read-only"
         if let sessionID = job.continuingSessionID {
             // Resume has no --cd or --sandbox; the sandbox is set through config.
-            return ["exec", "resume", "--skip-git-repo-check", "-c", "sandbox_mode=\"\(sandbox)\"",
-                    "--output-last-message", answerFilePath, sessionID, "-"]
+            return ["exec", "resume", "--skip-git-repo-check", "-c", "sandbox_mode=\"\(sandbox)\""] + images +
+                    ["--output-last-message", answerFilePath, sessionID, "-"]
         }
         var arguments = ["exec", "--skip-git-repo-check", "--color", "never", "--cd", job.folderPath]
         if availableFlags.isEmpty || availableFlags.contains("--sandbox") { arguments += ["--sandbox", sandbox] }
-        arguments += ["--output-last-message", answerFilePath, "-"]
+        arguments += images + ["--output-last-message", answerFilePath, "-"]
         return arguments
     }
 

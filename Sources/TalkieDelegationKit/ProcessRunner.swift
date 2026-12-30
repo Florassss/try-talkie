@@ -120,10 +120,22 @@ enum ProcessRunner {
 
         let outputPipe = Pipe()
         let errorPipe = Pipe()
-        let inputPipe = Pipe()
         process.standardOutput = outputPipe
         process.standardError = errorPipe
-        process.standardInput = inputPipe
+        // Images can exceed a pipe buffer. A synchronous pipe write would block
+        // the timeout loop or raise SIGPIPE if the CLI exits before reading.
+        // tmpfile is private and automatically unlinked, even after a crash.
+        let inputFile = request.standardInput == nil ? nil : tmpfile()
+        defer { if let inputFile { fclose(inputFile) } }
+        if let data = request.standardInput {
+            guard let inputFile else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+            let input = FileHandle(fileDescriptor: fileno(inputFile), closeOnDealloc: false)
+            try input.write(contentsOf: data)
+            try input.seek(toOffset: 0)
+            process.standardInput = input
+        } else {
+            process.standardInput = FileHandle.nullDevice
+        }
 
         // Drain both pipes concurrently so a full buffer never blocks the agent.
         let outputBuffer = Buffer()
@@ -158,10 +170,6 @@ enum ProcessRunner {
 
         try process.run()
         handle.attach(process)
-        if let standardInput = request.standardInput {
-            inputPipe.fileHandleForWriting.write(standardInput)
-        }
-        try? inputPipe.fileHandleForWriting.close()
 
         let deadline = Date().addingTimeInterval(request.timeout)
         while process.isRunning {

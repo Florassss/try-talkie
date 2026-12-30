@@ -4,6 +4,7 @@ name: CI
 on:
   push:
     branches: [main]
+    paths: ['Sources/**', 'Tests/**', 'Package.swift', 'scripts/**', 'sdk/**', '.github/workflows/**']
   pull_request:
 
 jobs:

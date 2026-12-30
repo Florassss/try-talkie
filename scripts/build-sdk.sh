@@ -19,7 +19,8 @@ mkdir -p "$STAGE/bin" "$STAGE/examples"
 
 echo "== delegate command line tool"
 swift build -c release --arch arm64 --arch x86_64 --product delegate
-cp .build/apple/Products/Release/delegate "$STAGE/bin/delegate"
+BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)"
+cp "$BIN/delegate" "$STAGE/bin/delegate"
 
 echo "== TalkieDelegationKit.xcframework"
 # Archive the library as a dynamic framework with a stable module interface.

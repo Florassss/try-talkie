@@ -70,6 +70,14 @@ delegate run --continue <session-id> --message "Keep the v1 API" --folder ~/code
 
 Progress goes to standard error and the result to standard output (text, or JSON with `--json`). Exit codes: `0` done, `2` needs you, `1` failed, `130` stopped. `delegate --help` lists every option.
 
+## Attach a screenshot
+
+```sh
+delegate run --agent codex --goal "Align the circled button" --image marked.png --no-commit
+```
+
+Repeat `--image` for multiple PNG or JPEG references (20 MiB combined). In Swift, pass `screenshots: [try Screenshot(data: pngData)]` to `runner.start` or `runner.run`. Both agents support attachments on new and resumed jobs. Screenshots go to the selected agent, which may retain them. They are excluded from saved jobs and automatic reviewer requests.
+
 ## How jobs work
 
 - **Brief:** title, goal, done when, owns (files it may change), must not, context.
@@ -78,4 +86,4 @@ Progress goes to standard error and the result to standard output (text, or JSON
 - **Warnings, never blocks:** two writing jobs in one folder, more than 4 jobs at once, or a brief with no goal or "done when".
 - **Optional reviewer**, off by default: a read-only agent checks finished work against the brief (`review: .afterChanges(agent: nil)` or `delegate run --review`).
 
-Source, issues and Swift Package Manager setup: https://github.com/Florassss/TalkieDelegationKit
+Source, issues and Swift Package Manager setup: https://github.com/Florassss/try-talkie

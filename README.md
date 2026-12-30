@@ -1,4 +1,14 @@
-# TalkieDelegationKit
+# Talkie for Mac
+
+Talk through a UI change, circle the part you mean, and hand it to Claude Code or Codex. Talkie can keep working in the background while you record and edit a screen demo.
+
+[Download the Mac beta](https://florassss.github.io/try-talkie/) · [Installation help](https://florassss.github.io/try-talkie/#install) · [Support](mailto:trytalkie@gmail.com)
+
+**Apple hasn’t notarized this beta.** macOS may block the first launch. Follow the installation guide to verify your download and open Talkie. Beta 3 and later check for signed updates daily.
+
+This repository hosts the website, Mac beta downloads, the signed update feed, and the open-source SDK below. The Mac app source is private. The MIT license covers the SDK and CLI.
+
+## TalkieDelegationKit
 
 Hand a brief to Claude Code or Codex, let it work headlessly in a folder, and get back a structured report that says what changed, how it was checked, and whether it needs you.
 
@@ -8,6 +18,29 @@ TalkieDelegationKit is the job harness from Talkie, pulled out so any app or scr
 - **`delegate`**, a command line tool on the same library. It prints JSON, so TypeScript, Python or shell scripts can use it without a Swift toolchain.
 
 It runs the agent CLIs you already have installed and signed in (`claude`, `codex`). It doesn't call any model API itself.
+
+## Send a marked screenshot
+
+Circle a layout problem in a screenshot, save it as a PNG or JPEG, then attach it to a job.
+
+```sh
+delegate run --agent codex --folder ~/code/web --image marked.png \
+  --goal "Align the circled button with the search field" \
+  --done-when "Both controls share a baseline on mobile and desktop" --no-commit
+```
+
+Repeat `--image` to include multiple references in order (20 MiB total in the CLI). Paths are relative to the calling directory. Both Claude Code and Codex accept screenshots on new jobs and on `--continue` with `--message`. The kit accepts images you provide. It never captures your screen.
+
+```swift
+import Foundation
+import TalkieDelegationKit
+
+let image = try Screenshot(data: Data(contentsOf: screenshotURL))
+let result = await runner.run(job, screenshots: [image])
+// For streaming progress, use await runner.start(job, screenshots: [image]).
+```
+
+The selected agent receives the images and may retain them in its session. Crop out sensitive content first. The kit keeps attachments separate from saved jobs, skips them for automatic reviewers, and removes temporary Codex files after each run. Agent reports can still describe what they saw.
 
 ## The contract
 
@@ -36,16 +69,17 @@ Optional, off by default: a **reviewer** job. With `review: .afterChanges(agent:
 
 ## Download
 
-Each [release](https://github.com/Florassss/TalkieDelegationKit/releases) has a zip and a DMG (same contents) with a prebuilt `TalkieDelegationKit.xcframework` (drag it into Xcode, set Embed & Sign), the `delegate` command line tool, and a short README. No Swift Package Manager needed.
+Each [SDK release](https://github.com/Florassss/try-talkie/releases) has a zip and a DMG (same contents) with a prebuilt `TalkieDelegationKit.xcframework` (drag it into Xcode, set Embed & Sign), the `delegate` command line tool, and a short README. No Swift Package Manager needed.
 
-Direct link to the newest DMG: https://github.com/Florassss/TalkieDelegationKit/releases/latest/download/TalkieDelegationKit.dmg
+Direct link to the newest DMG: https://github.com/Florassss/try-talkie/releases/latest/download/TalkieDelegationKit.dmg
 
 ## Swift Package Manager
 
+If you previously used the standalone TalkieDelegationKit repository, change its URL to the one below and use `.product(name: "TalkieDelegationKit", package: "try-talkie")` in your target. The Swift import stays the same.
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/<owner>/TalkieDelegationKit", from: "0.1.0")
+.package(url: "https://github.com/Florassss/try-talkie.git", from: "0.2.0")
 ```
 
 ```swift
@@ -116,8 +150,8 @@ execFile("delegate", ["run", "--brief", "brief.json", "--folder", dir, "--json"]
 
 ```sh
 swift build
-swift test          # 25 tests; the runner tests use a fake `claude` script in a scratch git repo
-scripts/build-sdk.sh 0.1.0 && scripts/verify-sdk.sh 0.1.0   # the downloadable zip (needs Xcode)
+swift test          # uses local stand-ins for Claude Code and Codex
+scripts/build-sdk.sh 0.2.0 && scripts/verify-sdk.sh 0.2.0   # the downloadable zip (needs Xcode)
 ```
 
 This is a standalone package, so `swift build` here doesn't touch Talkie's app signature. Talkie itself is still built with Xcode Cmd+R.
@@ -140,16 +174,16 @@ Talkie keeps its own things: the job card, the glance strip, spoken notices, the
 
 Releases are automatic. To ship a version:
 
-1. Bump `version` in `Sources/delegate/main.swift` (e.g. `0.1.2`).
-2. Add a `## 0.1.2` section to `CHANGELOG.md`; it becomes the release notes.
+1. Bump `version` in `Sources/delegate/main.swift` (e.g. `0.2.1`).
+2. Add a `## 0.2.1` section to `CHANGELOG.md`; it becomes the release notes.
 3. Merge to `main`.
 
-The Release workflow sees a version with no release yet, runs the tests, builds and checks the zip and DMG, and publishes release `v0.1.2` (which creates the tag). Pushes that don't change the version do nothing. **Actions → Release → Run workflow** does the same by hand, for example to retry a failed run. CI also builds the zip on every push and pull request, as a downloadable workflow artifact.
+The Release workflow sees a version with no release yet, runs the tests, builds and checks the zip and DMG, and publishes release `v0.2.1` (which creates the tag). Pushes that don't change the version do nothing. **Actions → Release → Run workflow** does the same by hand, for example to retry a failed run. CI also builds the zip on every push and pull request, as a downloadable workflow artifact.
 
 ### How this fits with Talkie
 
-TalkieDelegationKit is the open part: public source, MIT, and public releases that anyone can download. The Talkie app's source stays private, and Talkie uses this SDK like any other consumer. Talkie's own app downloads are built and published separately, not from this repository.
+TalkieDelegationKit is the open part: public source, MIT, and public releases that anyone can download. The [Talkie Mac app](https://florassss.github.io/try-talkie/) keeps its own implementation and ships separately. Its source stays private.
 
 ## Status
 
-0.1.x, early. Not yet run against real `claude` / `codex` on a Mac; the tests use a fake agent.
+0.2.0 is an early release. The automated suite uses local test agents and requires no model credentials.
