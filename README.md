@@ -19,7 +19,7 @@
 
 [![Talkie highlights the token exchange in a code editor and diagrams the GitHub sign-in flow in a sidebar. Watch the walkthrough.](media/talkie-walkthrough-poster.jpg)](https://florassss.github.io/try-talkie/media/talkie-walkthrough.mp4)
 
-> **For the Mac app**, get `Talkie-tester.dmg` from the [Talkie website](https://florassss.github.io/try-talkie/). GitHub’s “Latest” release may be the developer SDK. Apple hasn’t notarized this beta, so macOS may block the first launch.
+> **For the Mac app**, get `Talkie-tester.dmg` from the [Talkie website](https://florassss.github.io/try-talkie/). Apple hasn’t notarized this beta, so macOS may block the first launch.
 
 ## Try it on your own screen
 
@@ -33,13 +33,13 @@ Hold <kbd>Control</kbd> + <kbd>Option</kbd> and drag a circle around the part yo
 | Screen recording | “Record my screen.” | Draw on the recording or ask Talkie a question while you record. |
 | Video editing | “Cut the last five seconds.” | Review the cut, say “Undo that cut” if needed, then say “Export this video” to save an MP4. |
 
-**Want to review a coding task first?** Ask Talkie to draft it. You can inspect or remove the attached screenshots before sending. A direct request can start a background job immediately.
-
 ## Get started
+
+**The beta is free.** Talkie has no paywall or subscription. You use your own AI account or API key, so your provider’s fees and usage limits still apply.
 
 1. **Install Talkie.** [Verify the download](https://florassss.github.io/try-talkie/#verify), open the disk image, drag Talkie into **Applications**, then launch it from there.
 2. **Find the ring.** Click the small ring near the clock in your Mac’s menu bar. Talkie has no Dock icon.
-3. **Choose how to get answers.** Sign in to your Claude plan through Claude Code or your ChatGPT plan through Codex, or enter an Anthropic API key. The beta is free. Your provider’s fees and usage limits apply.
+3. **Connect your AI provider.** Sign in to Claude through Claude Code or ChatGPT through Codex. You can also use your own Anthropic API key.
 4. **Follow the permission prompts.** Enable Microphone, Accessibility, Screen Recording, and Speech Recognition if requested. Reopen Talkie if macOS asks.
 5. **Ask your first question.** Click **Start**, hold <kbd>Control</kbd> + <kbd>Option</kbd>, and ask “What’s on my screen?” Release the keys to hear the answer.
 
@@ -55,18 +55,11 @@ Try opening Talkie from Applications first. If macOS says it can’t verify the 
 <details>
 <summary><strong>How do updates work?</strong></summary>
 
-Starting with Beta 3, Talkie checks for signed updates daily and asks before installing. To check now, click the menu bar ring and choose **You → Check for updates**.
+Starting with Beta 3, the Mac app checks for signed updates daily and asks before installing. To check now, click the menu bar ring and choose **You → Check for updates**.
 
 If you have Beta 1 or 2, quit Talkie and [download the current beta](https://florassss.github.io/try-talkie/) once. Drag it into Applications, choose **Replace**, then reopen Talkie. macOS may ask for permissions again.
 
-</details>
-
-<details>
-<summary><strong>What can Talkie see and hear?</strong></summary>
-
-Your question, screenshots, and relevant context can go to your selected AI provider. Review what’s visible on your displays before asking. Under **You**, choose whether Talkie can use your screen, recent coding sessions, code, page, or notes.
-
-For a coding job, Talkie can send a crop of each marked area, including nearby content. Your agent may retain a copy. Hands-free replies and recording can keep the microphone active after you release the shortcut.
+If you run Talkie from Xcode, Debug builds have automatic updates turned off. Open the downloaded beta from **Applications** to use the updater.
 
 </details>
 
@@ -77,17 +70,26 @@ Pause with <kbd>Option</kbd> + <kbd>Command</kbd> + <kbd>P</kbd> before asking. 
 
 </details>
 
-## Build with TalkieDelegationKit
+## Privacy and API keys
 
-Bring background coding jobs to your own app or script. The open-source Swift library and `delegate` command-line tool send a brief and optional screenshots to Claude Code or Codex. You get a structured report of what changed, what the agent checked, and any decisions it needs from you.
+**Talkie uses your own credentials.** The Mac installer includes no shared AI key. Talkie saves the keys you enter in macOS Keychain. Claude Code and Codex manage their own sign-ins.
 
-[Developer guide](docs/delegation-kit.md) · [Swift Package Manager](docs/delegation-kit.md#swift-package-manager) · [CLI examples](docs/delegation-kit.md#command-line) · [SDK changelog](CHANGELOG.md)
+**Check what’s on screen before asking.** Talkie can send your question, screenshots, and relevant context to your chosen AI provider. Under **You**, choose whether Talkie can use your screen, recent coding sessions, code, page, or notes. Hands-free replies and recording can keep the microphone active after you release the shortcut.
 
-The [MIT license](LICENSE) covers the SDK and CLI. The Talkie Mac app source is private.
+**Review marked screenshots before sending.** A direct request can start a coding job immediately. Ask for a draft first to inspect or remove images. Each crop can include nearby content, and the coding agent may retain a copy.
+
+<details>
+<summary><strong>What should I know about credentials and diagnostics in Beta 3?</strong></summary>
+
+- When you save a key, Talkie writes its length and first three characters to a local log. Review logs before sharing them.
+- Prefer signing in through Claude Code. If you save an optional Claude Code token in Talkie, the local Codex process can also inherit it. Leaving the field blank later won’t clear a saved token.
+- The downloaded beta leaves detailed diagnostics off by default. Xcode Debug builds enable them by default and can save the last prompt, screenshots, and model output under `~/Library/Logs/Talkie/`.
+
+</details>
 
 ## Feedback and support
 
-[Report a bug](https://github.com/Florassss/try-talkie/issues/new) or email [trytalkie@gmail.com](mailto:trytalkie@gmail.com). Include your macOS version, Talkie version, and the steps that led to the problem. GitHub issues are public, so remove private details from screenshots and logs.
+[Report a bug](https://github.com/Florassss/try-talkie/issues/new) or email [trytalkie@gmail.com](mailto:trytalkie@gmail.com). Include your macOS version, Talkie version, and the steps that led to the problem. GitHub issues are public. Remove private details from screenshots and logs, and never include keys or sign-in tokens.
 
 If Talkie helped you, star this repo or follow [@trytalkie on X](https://x.com/trytalkie) for updates.
 
